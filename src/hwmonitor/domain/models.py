@@ -1,0 +1,7 @@
+from collections.abc import Mapping
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class HardwareReport:
+    title: str
+    fields: Mapping[str, str]
