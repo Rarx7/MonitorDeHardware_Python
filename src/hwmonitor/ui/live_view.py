@@ -30,5 +30,8 @@ class LiveView:
         self._write("=== Telemetría en vivo (Ctrl+C para volver) ===")
         for name, metrics in snapshot:
             self._write(f"\n{name}")
+            if not metrics:
+                self._write("  No disponible")
+                continue
             for m in metrics:
                 self._write(f"  {m.label}: {m.value:.1f} {m.unit}")

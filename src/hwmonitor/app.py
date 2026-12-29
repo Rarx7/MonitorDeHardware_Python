@@ -10,11 +10,24 @@ from hwmonitor.ui.live_view import LiveView
 from hwmonitor.sensors.disk_io import DiskIoSensor
 from hwmonitor.sensors.disk_usage import DiskUsageSensor
 from hwmonitor.sensors.network import NetworkSensor
+from hwmonitor.domain.sensor import Sensor
 
 
 
 import logging
 
+def build_sensors() -> list[Sensor]:
+    factories = [
+        CpuUsageSensor, MemoryUsageSensor,
+        DiskUsageSensor, DiskIoSensor, NetworkSensor,
+    ]
+    sensors: list[Sensor] = []
+    for factory in factories:
+        try:
+            sensors.append(factory())
+        except Exception:
+            logging.exception("No se pudo crear %s", factory.__name__)
+    return sensors
 
 def main() -> None:
     """Composition root: crea y conecta las piezas."""
@@ -27,11 +40,7 @@ def main() -> None:
         SystemCollector(), CpuCollector(), MemoryCollector(), DiskCollector()
     ]
     try:
-        sensors = [
-            CpuUsageSensor(), MemoryUsageSensor(),
-            DiskUsageSensor(), DiskIoSensor(), NetworkSensor(),
-        ]
-        live = LiveView(Monitor(sensors))
+        live = LiveView(Monitor(build_sensors()))
         ConsoleMenu(collectors, show_live=live.show).run()
     except (KeyboardInterrupt, EOFError):
         print("\nHasta luego.")
