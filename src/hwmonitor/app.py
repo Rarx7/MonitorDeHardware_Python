@@ -7,6 +7,12 @@ from hwmonitor.sensors.cpu_usage import CpuUsageSensor
 from hwmonitor.sensors.memory_usage import MemoryUsageSensor
 from hwmonitor.services.monitor import Monitor
 from hwmonitor.ui.live_view import LiveView
+from hwmonitor.sensors.disk_io import DiskIoSensor
+from hwmonitor.sensors.disk_usage import DiskUsageSensor
+from hwmonitor.sensors.network import NetworkSensor
+
+
+
 import logging
 
 
@@ -21,7 +27,10 @@ def main() -> None:
         SystemCollector(), CpuCollector(), MemoryCollector(), DiskCollector()
     ]
     try:
-        sensors = [CpuUsageSensor(), MemoryUsageSensor()]
+        sensors = [
+            CpuUsageSensor(), MemoryUsageSensor(),
+            DiskUsageSensor(), DiskIoSensor(), NetworkSensor(),
+        ]
         live = LiveView(Monitor(sensors))
         ConsoleMenu(collectors, show_live=live.show).run()
     except (KeyboardInterrupt, EOFError):

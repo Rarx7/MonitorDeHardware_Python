@@ -1,4 +1,5 @@
 from dataclasses import FrozenInstanceError
+from hwmonitor.sensors.rate import RateMeter
 
 import pytest
 from types import SimpleNamespace
@@ -27,3 +28,10 @@ def test_memory_usage(monkeypatch):
     metrics = memory_usage.MemoryUsageSensor().read()
 
     assert [m.value for m in metrics] == [75.0, 12.0, 4.0]
+
+def test_rate_meter():
+    counters = iter([(0,), (4 * 1024**2,)])
+    times = iter([10.0, 12.0])
+    meter = RateMeter(lambda: next(counters), clock=lambda: next(times))
+
+    assert meter.rates() == [2.0]
