@@ -1,3 +1,7 @@
+from hwmonitor.collectors.fake import FakeCollector
+from hwmonitor.ui.console_menu import ConsoleMenu
+
+
 def main() -> None:
-    """Punto de entrada: aca se van a conectar las piezas."""
-    print("hwmonitor 0.1.0")
+    """Composition root: crea y conecta las piezas."""
+    ConsoleMenu([FakeCollector()]).run()
