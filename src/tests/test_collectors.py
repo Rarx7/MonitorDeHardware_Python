@@ -2,6 +2,7 @@ from hwmonitor.collectors import system
 from hwmonitor.collectors import cpu
 from types import SimpleNamespace
 from hwmonitor.collectors import memory
+from hwmonitor.collectors.disk import DiskCollector
 
 
 def test_system_report(monkeypatch):
@@ -38,3 +39,11 @@ def test_memory_report(monkeypatch):
     report = memory.MemoryCollector(read_modules=lambda: [module]).collect()
 
     assert report.fields["Módulo 1"] == "Marca ABC, 8.0 GB, 3200 MT/s"
+
+def test_disk_report():
+    fake = {"FriendlyName": "Disco X", "Size": 500 * 1024**3,
+            "MediaType": "SSD", "BusType": "NVMe"}
+
+    report = DiskCollector(read=lambda: [fake]).collect()
+
+    assert report.fields["Disco 1"] == "Disco X, 500.0 GB, SSD, NVMe"
