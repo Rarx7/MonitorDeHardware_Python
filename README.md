@@ -38,4 +38,4 @@ pytest
 - **Inyección de dependencias:** el reloj, la espera y las
 
 ## Tests
-![Tests](https://github.com/Rarx7/hwmonitor/actions/workflows/tests.yml/badge.svg)
+![Tests](https://github.com/Rarx7/MonitorDeHardware_Python/actions/workflows/tests.yml/badge.svg)
