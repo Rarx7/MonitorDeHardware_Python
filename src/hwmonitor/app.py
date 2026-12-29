@@ -3,7 +3,8 @@ from hwmonitor.ui.console_menu import ConsoleMenu
 from hwmonitor.collectors.cpu import CpuCollector
 from hwmonitor.collectors.memory import MemoryCollector
 from hwmonitor.collectors.disk import DiskCollector
-from hwmonitor.sensors.fake import FakeSensor
+from hwmonitor.sensors.cpu_usage import CpuUsageSensor
+from hwmonitor.sensors.memory_usage import MemoryUsageSensor
 from hwmonitor.services.monitor import Monitor
 from hwmonitor.ui.live_view import LiveView
 import logging
@@ -20,7 +21,8 @@ def main() -> None:
         SystemCollector(), CpuCollector(), MemoryCollector(), DiskCollector()
     ]
     try:
-        live = LiveView(Monitor([FakeSensor()]))
+        sensors = [CpuUsageSensor(), MemoryUsageSensor()]
+        live = LiveView(Monitor(sensors))
         ConsoleMenu(collectors, show_live=live.show).run()
     except (KeyboardInterrupt, EOFError):
         print("\nHasta luego.")
