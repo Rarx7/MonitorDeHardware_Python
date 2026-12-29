@@ -36,3 +36,6 @@ pytest
 ## Decisiones de diseño
 - **Strategy:** todos los sensores se usan de la misma forma.
 - **Inyección de dependencias:** el reloj, la espera y las
+
+## Tests
+![Tests](https://github.com/Rarx7/hwmonitor/actions/workflows/tests.yml/badge.svg)
