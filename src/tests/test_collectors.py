@@ -32,6 +32,9 @@ def test_memory_report(monkeypatch):
         lambda: SimpleNamespace(total=16 * 1024**3),
     )
 
-    report = memory.MemoryCollector().collect()
+    module = {"Manufacturer": "Marca", "PartNumber": "ABC ",
+              "Capacity": 8 * 1024**3, "ConfiguredClockSpeed": 3200}
 
-    assert report.fields["Total utilizable"] == "16.0 GB"
+    report = memory.MemoryCollector(read_modules=lambda: [module]).collect()
+
+    assert report.fields["Módulo 1"] == "Marca ABC, 8.0 GB, 3200 MT/s"
