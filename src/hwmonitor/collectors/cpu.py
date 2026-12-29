@@ -15,7 +15,10 @@ class CpuCollector:
     def collect(self) -> HardwareReport:
         cores = psutil.cpu_count(logical=False)
         threads = psutil.cpu_count(logical=True)
-        freq = psutil.cpu_freq()
+        try:
+            freq = psutil.cpu_freq()
+        except (OSError, NotImplementedError):
+            freq = None
 
         return HardwareReport(
             title=self.name,

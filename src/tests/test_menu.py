@@ -19,3 +19,20 @@ def test_shows_selected_report():
 
 def test_rejects_invalid_option():
     assert "Opción inválida." in run_menu("9", "0")
+
+class BrokenCollector:
+    name = "Roto"
+
+    def collect(self):
+        raise RuntimeError("fallo simulado")
+
+
+def test_menu_survives_collector_error():
+    inputs = iter(["1", "0"])
+    output: list[str] = []
+
+    ConsoleMenu(
+        [BrokenCollector()], read=lambda _: next(inputs), write=output.append
+    ).run()
+
+    assert any("No se pudo leer" in line for line in output)

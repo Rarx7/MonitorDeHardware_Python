@@ -18,7 +18,10 @@ class MemoryCollector:
     def collect(self) -> HardwareReport:
         fields = {"Total utilizable": format_bytes(psutil.virtual_memory().total)}
 
-        for number, module in enumerate(self._read_modules(), start=1):
+        modules = self._read_modules()
+        if not modules:
+            fields["Módulos"] = "No disponible"
+        for number, module in enumerate(modules, start=1):
             fields[f"Módulo {number}"] = self._describe(module)
 
         return HardwareReport(title=self.name, fields=fields)

@@ -3,6 +3,9 @@ from collections.abc import Callable, Sequence
 from hwmonitor.domain.collector import Collector
 from hwmonitor.domain.models import HardwareReport
 
+import logging
+
+logger = logging.getLogger(__name__)
 
 class ConsoleMenu:
     def __init__(
@@ -28,7 +31,14 @@ class ConsoleMenu:
                 self._write("Opción inválida.")
                 continue
 
-            self._show_report(collector.collect())
+            try:
+                report = collector.collect()
+            except Exception:
+                logger.exception("Falló el recolector %s", collector.name)
+                self._write("No se pudo leer la información. Revisá hwmonitor.log.")
+                continue
+
+            self._show_report(report)
 
     def _show_options(self) -> None:
         self._write("\n=== Monitor de Hardware ===")
