@@ -1,5 +1,7 @@
 from hwmonitor.collectors import system
 from hwmonitor.collectors import cpu
+from types import SimpleNamespace
+from hwmonitor.collectors import memory
 
 
 def test_system_report(monkeypatch):
@@ -22,3 +24,14 @@ def test_cpu_report_with_missing_data(monkeypatch):
     assert report.fields["Modelo"] == "CPU falsa"
     assert report.fields["Núcleos físicos"] == "No disponible"
     assert report.fields["Frecuencia máxima reportada"] == "No disponible"
+
+def test_memory_report(monkeypatch):
+    monkeypatch.setattr(
+        memory.psutil,
+        "virtual_memory",
+        lambda: SimpleNamespace(total=16 * 1024**3),
+    )
+
+    report = memory.MemoryCollector().collect()
+
+    assert report.fields["Total utilizable"] == "16.0 GB"
