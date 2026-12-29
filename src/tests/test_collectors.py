@@ -1,4 +1,5 @@
 from hwmonitor.collectors import system
+from hwmonitor.collectors import cpu
 
 
 def test_system_report(monkeypatch):
@@ -11,3 +12,13 @@ def test_system_report(monkeypatch):
 
     assert report.fields["Sistema"] == "Windows"
     assert report.fields["Arquitectura"] == "No disponible"
+
+def test_cpu_report_with_missing_data(monkeypatch):
+    monkeypatch.setattr(cpu.psutil, "cpu_count", lambda logical: None)
+    monkeypatch.setattr(cpu.psutil, "cpu_freq", lambda: None)
+
+    report = cpu.CpuCollector(read_name=lambda: "CPU falsa").collect()
+
+    assert report.fields["Modelo"] == "CPU falsa"
+    assert report.fields["Núcleos físicos"] == "No disponible"
+    assert report.fields["Frecuencia máxima reportada"] == "No disponible"
