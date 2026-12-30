@@ -8,6 +8,7 @@ from hwmonitor.gui.pages.hardware import HardwarePage
 from hwmonitor.bootstrap import build_sensors
 from hwmonitor.gui.pages.live import LivePage
 from hwmonitor.services.monitor import Monitor
+from hwmonitor.gui.style import STYLE
 
 def placeholder(text: str) -> QLabel:
     label = QLabel(text)
@@ -18,6 +19,8 @@ def placeholder(text: str) -> QLabel:
 def main() -> None:
     setup_logging()
     app = QApplication(sys.argv)
+    app.setStyle("Fusion")
+    app.setStyleSheet(STYLE)
     hardware = HardwarePage(build_collectors())
     live = LivePage(Monitor(build_sensors()))
     app.aboutToQuit.connect(hardware.shutdown)

@@ -1,7 +1,6 @@
 from hwmonitor.domain.models import Metric
-from hwmonitor.gui.pages.live import format_metrics
+from hwmonitor.gui.widgets.metric_card import format_value
 
 
-def test_format_metrics():
-    assert format_metrics([Metric("Uso", 42.0, "%")]) == "Uso: 42.0 %"
-    assert format_metrics(None) == "No disponible"
+def test_format_value():
+    assert format_value(Metric("Uso", 42.0, "%")) == "Uso: 42.0 %"
