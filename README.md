@@ -1,41 +1,50 @@
 # hwmonitor
 
-Aplicación de consola en Python que muestra las especificaciones del equipo
-y su telemetría en tiempo real.
+Monitor de hardware para Windows, con interfaz gráfica y de consola.
+
+## Demo
+![Equipo](docs/equipo.png)
+![En vivo](docs/en_vivo.png)
 
 ## Funciones
-- **Datos estáticos:** sistema operativo, CPU, módulos de RAM y discos
-- **En vivo:** uso de CPU y RAM, espacio y actividad de disco, tráfico de red
+- Datos del sistema operativo, CPU, memoria RAM y discos
+- Uso de CPU y RAM, espacio y actividad de disco, tráfico de red
 
-## Requisitos
-- Python 3.10 o superior
-- Windows (soporte principal)
-
-## Instalación y uso (PowerShell)
+## Instalación (PowerShell, Python 3.10+)
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-hwmonitor
+python -m pip install -e ".[dev]"
 ```
-En la telemetría, `Ctrl+C` vuelve al menú.
 
-## Tests
+## Uso
+- Interfaz gráfica: `hwmonitor-gui`
+- Consola: `hwmonitor`
+
+## Tests y ejecutable
 ```powershell
 pytest
+.\packaging\build.ps1
 ```
 
 ## Arquitectura
-- `domain/`: modelos y contratos (`Collector`, `Sensor`)
-- `collectors/`: datos estáticos
-- `sensors/`: mediciones en vivo
-- `services/`: ciclo de lectura
-- `ui/`: menú y vista en vivo
-- `app.py`: crea y conecta las piezas
+- `domain/`: modelos y contratos
+- `collectors/` y `sensors/`: datos estáticos y en vivo
+- `services/`: lectura de sensores
+- `ui/` y `gui/`: consola e interfaz gráfica
+- `bootstrap.py`: crea las piezas que comparten ambas
 
 ## Decisiones de diseño
-- **Strategy:** todos los sensores se usan de la misma forma.
-- **Inyección de dependencias:** el reloj, la espera y las
+- Las dos interfaces reutilizan la misma lógica.
+- Las consultas lentas de hardware van en segundo plano.
+- Un sensor roto no detiene a los demás.
+
+## Limitaciones
+- Sin temperaturas ni datos de GPU.
+- Soporte completo solo en Windows.
+
+Los errores se registran en `%LOCALAPPDATA%\hwmonitor\hwmonitor.log`.
+Interfaz hecha con PySide6.
 
 ## Tests
 ![Tests](https://github.com/Rarx7/MonitorDeHardware_Python/actions/workflows/tests.yml/badge.svg)
