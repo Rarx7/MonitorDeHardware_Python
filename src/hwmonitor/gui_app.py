@@ -1,11 +1,10 @@
 import sys
-
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QLabel
-
 from hwmonitor.bootstrap import setup_logging
 from hwmonitor.gui.main_window import MainWindow
-
+from hwmonitor.bootstrap import build_collectors
+from hwmonitor.gui.pages.hardware import HardwarePage
 
 def placeholder(text: str) -> QLabel:
     label = QLabel(text)
@@ -16,8 +15,10 @@ def placeholder(text: str) -> QLabel:
 def main() -> None:
     setup_logging()
     app = QApplication(sys.argv)
+    hardware = HardwarePage(build_collectors())
+    app.aboutToQuit.connect(hardware.shutdown)
     window = MainWindow([
-        ("Equipo", placeholder("Datos del equipo")),
+        ("Equipo", hardware),
         ("En vivo", placeholder("Telemetría")),
         ("Acerca de", placeholder("hwmonitor 0.1.0")),
     ])
