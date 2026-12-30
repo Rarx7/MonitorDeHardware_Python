@@ -11,7 +11,10 @@ from hwmonitor.sensors.disk_io import DiskIoSensor
 from hwmonitor.sensors.disk_usage import DiskUsageSensor
 from hwmonitor.sensors.network import NetworkSensor
 from hwmonitor.domain.sensor import Sensor
-
+from hwmonitor.bootstrap import build_collectors, build_sensors, setup_logging
+from hwmonitor.services.monitor import Monitor
+from hwmonitor.ui.console_menu import ConsoleMenu
+from hwmonitor.ui.live_view import LiveView
 
 
 import logging
@@ -30,17 +33,9 @@ def build_sensors() -> list[Sensor]:
     return sensors
 
 def main() -> None:
-    """Composition root: crea y conecta las piezas."""
-    logging.basicConfig(
-        filename="hwmonitor.log",
-        encoding="utf-8",
-        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
-    )
-    collectors = [
-        SystemCollector(), CpuCollector(), MemoryCollector(), DiskCollector()
-    ]
+    setup_logging()
     try:
         live = LiveView(Monitor(build_sensors()))
-        ConsoleMenu(collectors, show_live=live.show).run()
+        ConsoleMenu(build_collectors(), show_live=live.show).run()
     except (KeyboardInterrupt, EOFError):
         print("\nHasta luego.")

@@ -8,10 +8,13 @@ version = "0.1.0"
 description = "Lectura y telemetría de hardware"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["psutil"]
+dependencies = ["psutil", "PySide6"]
+
+[project.gui-scripts]
+hwmonitor-gui = "hwmonitor.gui_app:main"
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "pyinstaller"]
 
 [project.scripts]
 hwmonitor = "hwmonitor.app:main"
