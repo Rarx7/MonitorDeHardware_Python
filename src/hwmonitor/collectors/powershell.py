@@ -13,6 +13,7 @@ def query_powershell(command: str) -> list[dict]:
             ["powershell", "-NoProfile", "-Command", f"{command} | ConvertTo-Json"],
             capture_output=True, text=True, errors="replace",
             timeout=10, check=True, creationflags=subprocess.CREATE_NO_WINDOW,
+            stdin=subprocess.DEVNULL,
         )
         data = json.loads(result.stdout)
     except (OSError, subprocess.SubprocessError, ValueError):
