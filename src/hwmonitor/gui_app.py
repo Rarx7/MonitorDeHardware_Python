@@ -5,6 +5,9 @@ from hwmonitor.bootstrap import setup_logging
 from hwmonitor.gui.main_window import MainWindow
 from hwmonitor.bootstrap import build_collectors
 from hwmonitor.gui.pages.hardware import HardwarePage
+from hwmonitor.bootstrap import build_sensors
+from hwmonitor.gui.pages.live import LivePage
+from hwmonitor.services.monitor import Monitor
 
 def placeholder(text: str) -> QLabel:
     label = QLabel(text)
@@ -16,10 +19,11 @@ def main() -> None:
     setup_logging()
     app = QApplication(sys.argv)
     hardware = HardwarePage(build_collectors())
+    live = LivePage(Monitor(build_sensors()))
     app.aboutToQuit.connect(hardware.shutdown)
     window = MainWindow([
         ("Equipo", hardware),
-        ("En vivo", placeholder("Telemetría")),
+        ("En vivo", live),
         ("Acerca de", placeholder("hwmonitor 0.1.0")),
     ])
     window.show()
